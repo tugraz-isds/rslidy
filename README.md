@@ -63,16 +63,19 @@ the [Rslidy Slide Creator Guide](README-slide-creator-guide.md).
 
 
 
-### 4.1 Structure of HMTL File
-
+### 4.1 Structure of HTML File
 The creation of a slide deck with Rslidy is done in a single HTML file.
 
-First, the HTML file must contain a header to include the files
-`rslidy.css` and `rslidy.js` (or, alternatively, to save on download
-size, their minimised versions `rslidy.min.css` and `rslidy.min.js`):
+The HTML file must include the Rslidy stylesheet and JavaScript module
+within the `<head>` element. The recommended distribution consists of
+the minified ES module `rslidy.min.js` and the minified stylesheet
+`rslidy.min.css`.
+
+Alternatively, the unminified versions `rslidy.js` and `rslidy.css`
+can be used during development.
 ```html
-<link rel="stylesheet" href="rslidy.css" />
-<script src="rslidy.js" />
+<link rel="stylesheet" href="rslidy.min.css"/>
+<script type="module" src="rslidy.min.js"></script>
 ```
 Rslidy is self-contained, there are no additional dependencies beyond
 its own `rslidy.css` and `rslidy.js` files.
@@ -137,8 +140,8 @@ snippet below.
 </ul>
 </section>
 ```
-To make list items appear one at a time, use the
-`<ul class="rslidy-incremental">` instead of `<ul>`.
+To make unordered list items appear one at a time during slide
+navigation, use the `rslidy-incremental` class on the `<ul>` element.
 
 #### Images
 
@@ -186,8 +189,14 @@ A recommended SVG image inclusion is shown below:
 </body>
 ```
 
-Rslidy's image viewer is automatically associated with every image.
-
+Rslidy's image viewer is automatically associated with images in the
+slide deck. The image viewer can be disabled for an individual image
+using the `disable-image-viewer` class:
+```html
+<img src="images/example.jpg"
+class="disable-image-viewer"
+alt="Example image."/>
+```
 
 #### Animated Slide Transitions
 

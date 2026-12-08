@@ -34,6 +34,9 @@ These are variables used across multiple UI components:
 | `--rslidy-slide-input-width`           | `2.60em` | Width of input fields in the slide toolbar (e.g., slide number input). |
 | `--rslidy-slide-number-font-size`      | `1em`    | Font size of the current slide number display.                         |
 | `--rslidy-slide-font-size`             | `1.5em`  | Default font size used for normal slide content.                       |
+| `--rslidy-slide-number-font-scale`          | `1`       | Scaling factor used to calculate the slide number font size.                                      |
+| `--rslidy-pin-slide-numbers`                | `1`       | Internal CSS property associated with slide number pinning.                                       |
+| `--rslidy-slide-number-strip-height`        | `0rem`    | Runtime-calculated height of the pinned slide number strip.                                       |
 
 ---
 
@@ -41,19 +44,19 @@ These are variables used across multiple UI components:
 
 These variables define the appearance of the toolbar and its controls:
 
-| Variable                                   | Default   | Description                                                       |
-| ------------------------------------------ | --------- | ----------------------------------------------------------------- |
-| `--rslidy-toolbar-bg-colour`               | `#e1e7ea` | Background colour of the toolbar.                                 |
-| `--rslidy-toolbar-button-bg-colour`        | `#e1e7ea` | Default background colour of toolbar buttons.                     |
-| `--rslidy-toolbar-button-colour`           | `#4b4b4b` | Foreground (text/icon) colour of toolbar buttons.                 |
-| `--rslidy-button-border-colour`            | `#848484` | Border colour for buttons.                                        |
-| `--rslidy-button-hover-colour`             | `#c1c7ca` | Background colour when hovering over buttons.                     |
-| `--rslidy-button-active-colour`            | `#fff`    | Background colour for active/pressed buttons.                     |
-| `--rslidy-button-disabled-colour`          | `#aaa`    | Button colour when disabled.                                      |
-| `--rslidy-progressbar-bg-colour-reached`   | `#003399` | Colour of the progress bar portion representing completed slides. |
-| `--rslidy-progressbar-bg-colour-unreached` | `#4d88ff` | Colour of the progress bar portion for upcoming slides.           |
-| `--rslidy-toolbar-height`                  | `3.20em`  | Height of the toolbar.                                            |
-| `--rslidy-progressbar-height`              | `0.50em`  | Height of the progress bar.                                       |
+| Variable                                    | Default   | Description                                                       |
+|---------------------------------------------|-----------| ----------------------------------------------------------------- |
+| `--rslidy-toolbar-bg-colour`                | `#e1e7ea` | Background colour of the toolbar.                                 |
+| `--rslidy-toolbar-button-bg-colour`         | `#e1e7ea` | Default background colour of toolbar buttons.                     |
+| `--rslidy-toolbar-button-colour`            | `#4b4b4b` | Foreground (text/icon) colour of toolbar buttons.                 |
+| `--rslidy-button-border-colour`             | `#848484` | Border colour for buttons.                                        |
+| `--rslidy-button-hover-colour`              | `#c1c7ca` | Background colour when hovering over buttons.                     |
+| `--rslidy-button-active-colour`             | `#fff`    | Background colour for active/pressed buttons.                     |
+| `--rslidy-button-disabled-colour`           | `#aaa`    | Button colour when disabled.                                      |
+| `--rslidy-progressbar-bg-colour-reached`    | `#003399` | Colour of the progress bar portion representing completed slides. |
+| `--rslidy-progressbar-bg-colour-unreached`  | `#4d88ff` | Colour of the progress bar portion for upcoming slides.           |
+| `--rslidy-toolbar-height`                   | `3.20em`  | Height of the toolbar.                                            |
+| `--rslidy-progressbar-height`               | `0.50em`  | Height of the progress bar.                                       |
 
 ---
 

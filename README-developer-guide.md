@@ -172,7 +172,6 @@ categorised by their primary purpose:
 - **Command-line argument handling**  
   `yargs` is used to parse command-line arguments passed to Gulp tasks,
   for example when specifying a custom slide deck via the `--slide`
-  option.**
+  option.
 
-
-
+  

@@ -141,6 +141,14 @@ SVG images can be included in the same way by using the standard HTML
 dimensions, for example via a `viewBox`, or explicitly set a width or
 height on the `<img>` element.
 
+SVG images can be given the `rslidy-svg` class to constrain their
+dimensions while preserving their aspect ratio.
+
+By default, SVG images are automatically colour-inverted when the
+system uses a dark colour scheme. If an SVG already supports dark
+mode or should retain its original colours, use the
+`rslidy-no-dark-invert` class.
+
 ```html
 <body>
   <section>
@@ -154,20 +162,34 @@ height on the `<img>` element.
 </body>
 ```
 
-Rslidy also provides the optional helper classes
-`rslidy-images` and `rslidy-tall-images`. These classes can also be
-used with SVG images. They centre images or videos inside a flexible
-container and apply a predefined 16:9 media area.
+Rslidy provides two optional helper classes for laying out images and
+videos:
 
-- `rslidy-images` is intended for smaller media elements. It limits the
-  maximum height to `15em` and sets the width to `auto`.
+- `rslidy-images`: Displays media elements in a centred, wrapping flex
+  layout. Images and videos have a maximum height of `15em`.
 
-- `rslidy-tall-images` is intended for larger media elements. It
-  limits the maximum height to `25em` and sets the width to `auto`.
+- `rslidy-tall-images`: Displays larger media elements in a centred,
+  wrapping flex layout. Images and videos have a maximum height of
+  `22em`.
+
+Both classes preserve the aspect ratio of media content and allow
+multiple media elements to be arranged within the same container.
+They do not enforce a fixed container aspect ratio.
 
 
+### 4.1 Disabling the Image Viewer
 
+The image viewer is automatically associated with images in the
+slide deck.
 
+To disable the image viewer for an individual image, add the
+`disable-image-viewer` class to the image element.
+
+```html
+<img class="disable-image-viewer"
+     src="images/example.jpg"
+     alt="Example image."/>
+```
 
 ## 5. Responsive Images
 
@@ -431,34 +453,125 @@ numeric by default.
 </section>
 ```
 
+#### 7.1 Responsive Table Classes
 
+Rslidy provides the following classes for configuring responsive
+tables and formatting their content.
+
+| Class | Purpose |
+|-------|---------|
+| `rslidy-responsive-table` | Enables responsive table behaviour. |
+| `rslidy-responsive-table-text-scaling` | Enables automatic table text scaling. |
+| `rslidy-disable-sorting` | Disables sorting for the entire table. |
+| `rslidy-zebra` | Applies alternating row colours. |
+| `rslidy-text` | Left-aligns textual content. |
+| `rslidy-numeric` | Right-aligns numeric content. |
+| `rslidy-date` | Formats date cells. |
+| `rslidy-symbol` | Centres symbolic content. |
 
 
 ## 8. Helper Classes
 
-Rslidy provides several helper classes for common slide authoring
-patterns. These classes are optional and can be used to create recurring
-layouts without writing custom CSS for each slide.
+Rslidy provides optional helper classes for common slide authoring
+patterns. These classes can be used to create recurring layouts and
+format content without writing custom CSS for each slide.
 
-The following table lists the most important helper classes defined by 
-the default slide stylesheet:
-
-
-| Class | Purpose |
-|-------|---------|
-| `rslidy-titleslide` | Centres title-slide content and enlarges the heading hierarchy. |
-| `rslidy-sectionslide` | Centres a section heading both vertically and horizontally. |
-| `rslidy-columns-even` | Arranges content in evenly distributed responsive columns. |
-| `rslidy-column` | Contains one column of stacked content and prevents overflow. |
-| `rslidy-images` | Centres smaller media in a 16:9 area with a limited height. |
-| `rslidy-tall-images` | Centres larger media in a 16:9 area with a larger height limit. |
-| `rslidy-figure-left` | Keeps a figure aligned to the left edge of the slide. |
-| `rslidy-footer` | Pushes small footer text to the bottom-right area of a slide. |
-| `rslidy-licence` | Centres compact licence text, usually on the title slide. |
-| `rslidy-note` | Displays a smaller note paragraph enclosed in brackets. |
-| `rslidy-block` | Displays short code fragments as separated inline blocks. |
+For practical examples of combining these classes, see the
+[Rslidy Layouts Guide](README-layouts.md).
 
 
+
+### 8.1 Slide Layouts
+
+| Class | Element | Purpose |
+|-------|---------|---------|
+| `rslidy-titleslide` | `section`, `div.slide` | Centres title-slide content and enlarges headings. |
+| `rslidy-sectionslide` | `section`, `div.slide` | Centres a section heading vertically and horizontally. |
+| `rslidy-columns-even` | `div` | Arranges content in evenly distributed responsive columns. |
+| `rslidy-column` | `div` | Contains vertically stacked column content and constrains its width. |
+| `rslidy-grid` | `div` | Creates an automatically fitting grid layout. |
+| `rslidy-item-half` | `div` | Creates an item with 50% width and padding. |
+| `rslidy-item-auto` | `div` | Creates an item with automatic width and padding. |
+
+
+
+### 8.2 Images and Videos
+
+| Class | Element | Purpose |
+|-------|---------|---------|
+| `rslidy-images` | `div` | Centres media elements with a maximum height of 15em. |
+| `rslidy-tall-images` | `div` | Centres larger media elements with a maximum height of 22em. |
+| `rslidy-svg` | `img` | Constrains SVG image dimensions while preserving their aspect ratio. |
+| `rslidy-no-dark-invert` | `img` | Prevents automatic SVG colour inversion in dark mode. |
+| `disable-image-viewer` | `img` | Disables the image viewer for an individual image. |
+
+
+
+### 8.3 Figures and Captions
+
+| Class | Element | Purpose |
+|-------|---------|---------|
+| `rslidy-figure-left` | `figure` | Aligns a figure to the left edge of the slide. |
+| `rslidy-center` | `figcaption` | Centres a figure caption. |
+| `rslidy-fig-label` | `span` | Formats a figure label within a caption. |
+| `rslidy-credit` | `span` | Formats attribution text within a figure caption. |
+
+
+
+### 8.4 Text and Content Formatting
+
+| Class | Element | Purpose |
+|-------|---------|---------|
+| `rslidy-description` | `div` | Adds a light-grey background to a description. |
+| `rslidy-frame` | Any | Adds a thin border that adapts to the colour scheme. |
+| `rslidy-note` | `p` | Displays smaller note text enclosed in brackets. |
+| `rslidy-block` | `code` | Displays a code fragment as a separate inline block. |
+| `rslidy-textpassage` | `div` | Indents subsequent paragraphs within a text passage. |
+| `rslidy-li-intro` | `span` | Formats introductory text in a list item in italics. |
+| `rslidy-isbn` | `span` | Automatically prepends an ISBN label. |
+
+
+
+### 8.5 Lists
+
+| Class | Element | Purpose |
+|-------|---------|---------|
+| `rslidy-incremental` | `ul` | Reveals list items incrementally during slide navigation. |
+| `rslidy-compact` | `ul`, `ol` | Reduces spacing between list items. |
+
+
+
+### 8.6 Footers, Credits and Licensing
+
+| Class | Element | Purpose |
+|-------|---------|---------|
+| `rslidy-footer` | `div`, `p` | Places small footer text towards the bottom-right of a slide. |
+| `rslidy-licence` | `div` | Centres compact licence text, typically on a title slide. |
+| `rslidy-credits` | `div` | Displays a centred block of attribution text. |
+
+The ID `rslidy-location` can be applied to a `div` element to
+display location information.
+
+
+
+### 8.7 Responsive Tables
+
+Rslidy provides additional classes for responsive tables, including
+sorting, text scaling, row colouring, and cell alignment.
+
+See [Responsive Tables](#7-responsive-tables) for the complete
+reference and usage examples.
+
+
+
+### 8.8 Internal Classes
+
+Rslidy automatically generates additional classes and identifiers
+for slide navigation, toolbars, settings, animations, slide
+numbering, and other internal components.
+
+These internal classes are not intended to be applied manually by
+slide creators and may change between Rslidy versions.
 
 
 
@@ -609,9 +722,12 @@ additional responsive behaviour, such as
 `rslidy-tall-images`.
 
 The helper classes `rslidy-images` and `rslidy-tall-images` are
-optional layout utilities for centring media inside predefined 16:9
-containers. They can be useful for slide layouts containing images or
-videos, but they are not required for responsive images in general.
+optional layout utilities for arranging and centring media elements
+within responsive flex containers.
+
+They constrain the height of images and videos while preserving
+their aspect ratios. They are not required for responsive images
+in general.
 
 ### 12.1 Container Queries
 

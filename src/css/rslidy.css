@@ -94,36 +94,43 @@ button, input, optgroup, select, textarea {
 /* Styles for smaller screens only */
 @media only all and (max-width: 20rem) {
   #rslidy-footer { font-size: 30%; }
+  .rslidy-footer { font-size: 30%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 1.1em !important; }
 }
 
 @media only all and (min-width: 20rem) and (max-width: 24rem) {
   #rslidy-footer { font-size: 40%; }
+  .rslidy-footer { font-size: 40%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 1.35em !important; }
 }
 
 @media only all and (min-width: 24rem) and (max-width: 28rem) {
   #rslidy-footer { font-size: 50%; }
+  .rslidy-footer { font-size: 50%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 1.75em !important; }
 }
 
 @media only all and (min-width: 28rem) and (max-width: 32rem) {
   #rslidy-footer { font-size: 60%; }
+  .rslidy-footer { font-size: 60%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 2.1em !important; }
 }
 
 @media only all and (min-width: 32rem) and (max-width: 36rem) {
   #rslidy-footer { font-size: 70%; }
+  .rslidy-footer { font-size: 70%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 2.5em !important; }
 }
 
 @media only all and (min-width: 36rem) and (max-width: 40rem) {
   #rslidy-footer { font-size: 80%; }
+  .rslidy-footer { font-size: 80%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 2.9em !important; }
 }
 
 @media only all and (min-width: 40rem) and (max-width: 44rem) {
   #rslidy-footer { font-size: 90%; }
+  .rslidy-footer { font-size: 90%; }
   #rslidy-menu, #rslidy-print-menu { bottom: 3.3em !important; }
 }
 

@@ -96,8 +96,9 @@ The viewer adapts automatically to viewport size changes and keeps the
 image aligned within the visible area. The browser’s back action can
 also be used to close the viewer.
 
-Images can be excluded from the viewer by applying the
-`disable-image-viewer` class.
+The image viewer is available for images unless it has been
+disabled by the slide creator, either globally or for an
+individual image.
 
 
 
@@ -137,10 +138,9 @@ The Toolbar provides the following controls:
 
 
 
-
 ## 7. Panels
 
-Rslidy provides several panels that appear in response to user
+Rslidy provides several panels that [index.html](../../Desktop/rslidy-thesis/examples/tests/src/tests/stress-test/index.html)appear in response to user
 interaction. All panels can be opened either via the Toolbar or by using
 their corresponding keyboard shortcuts. The **Esc** key closes any open
 panel.
@@ -171,6 +171,15 @@ panel.
   Displays an overview of available controls, gestures, and keyboard
   shortcuts.
 
+- Show Slide Numbers  
+  Displays the current slide number within the presentation.
+  Slide numbers are enabled by default.
+
+- Pin Slide Numbers  
+  Keeps the slide number visible when scrolling through slide
+  content. This option is available when slide numbers are enabled
+  and is disabled by default. When slide number pinning is disabled, 
+  the slide number scrolls together with the slide content.
 
 
 ## 8. Settings and Print Settings

@@ -618,7 +618,7 @@ export class Rslidy {
       console.log(`[rslidy] Loading theme: ${themeName}`);
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = `../../library/themes/${themeName}/theme.css`; // adjust path if needed
+      link.href = `../../library/themes/${themeName}/${themeName}.css`;
       link.dataset.rslidyTheme = themeName;
       link.onload = () => console.log(`[rslidy] Theme '${themeName}' loaded.`);
       link.onerror = () => console.warn(`[rslidy] Failed to load theme '${themeName}'.`);

@@ -10,24 +10,24 @@ simple slide layouts and multi-column layouts.
 ## 1. Title Slide
 
 Use the `rslidy-titleslide` class for an opening slide.
-You can also add a licence using a `<div>` with the id `licence`.
+You can also add a licence using a `<div>` with the
+`rslidy-licence` class.
 
 ```html
 <section class="rslidy-titleslide">
-<h1>Rslidy Layouts</h1>
-<h2>Title Slide</h2>
-<h3>Graz University of Technology, Austria</h3>
+  <h1>Rslidy Layouts</h1>
+  <h2>Title Slide</h2>
+  <h3>Graz University of Technology, Austria</h3>
 
-<div id="rslidy-licence">
-  <p>
-    © Copyright 2025 by the author(s), except as otherwise
-    noted.<br/>
-    This work is placed under a Creative Commons Attribution
-    4.0 International
-    (<a href="https://creativecommons.org/licenses/by/4.0/">
-    CC BY 4.0</a>) licence.
-  </p>
-</div>
+  <div id="rslidy-location">
+    <p>Graz, Austria</p>
+  </div>
+
+  <div class="rslidy-licence">
+    <p>
+      © Copyright 2026 by the author(s).
+    </p>
+  </div>
 </section>
 ```
 <img src="src/tests/images/layouts/rslidy-title-slide.png" alt="Figure1" style="border:0.1em solid;">
@@ -41,8 +41,8 @@ You can also add a licence using a `<div>` with the id `licence`.
 
 ## 2. Section Slide
 
-Use the `rslidy-sectionslide` class for centered section divider 
-slide, to separate presentation chapter.
+Use the `rslidy-sectionslide` class to create a centred section
+divider slide separating chapters or sections of a presentation.
 
 ```html
 <section class="rslidy-sectionslide">
@@ -90,24 +90,26 @@ Simple slide with an unordered bullet list.
 
 
 ### 3.2 Single Image
-Insert a responsive image that supports pan and zoom
-interactions using the `rslidy-tall-images` or `rslidy-images` class.
-The class `rslidy-images` displays centred images up to 15 em, 
-while the class `rslidy-tall-images` is used for images up to 25 em.
+Images can be included using the standard HTML `<img>` element.
+The optional `rslidy-images` and `rslidy-tall-images` classes
+provide responsive layouts for images and videos.
+The `rslidy-images` class constrains media elements to a maximum
+height of 15em, while `rslidy-tall-images` provides a maximum
+height of 22em.
+The image viewer is automatically associated with images unless
+explicitly disabled using the `disable-image-viewer` class.
 ```html
 <section>
-  <h2>Single Image</h2>
+  <h1>Single Image</h1>
   <figure>
     <div class="rslidy-tall-images">
       <img src="images/image_viewer_example_slide.png"
            alt="Rslidy Image Viewer"/>
     </div>
     <figcaption>
-      The image viewer is automatically attached to every
-      image.<br/>
-      Pan and zoom via mouse, keyboard, or on-screen
-      controls.<br/>
-      </span>
+      <span class="rslidy-fig-label">Figure 1</span>:
+      The image viewer is automatically attached to the image.
+      Pan and zoom via mouse, keyboard, or on-screen controls.
     </figcaption>
   </figure>
 </section>
@@ -145,7 +147,7 @@ on desktop screens.
 <figcaption>
 This slide demonstrates responsive images using the <code>&lt;picture&gt;</code> element.
 Depending on screen width, a different crop of the same image is loaded.
-<br/><span class="credit">Image from
+<br/><span class="rslidy-credit">Image from
 <a href="https://pixabay.com/photos/graz-austria-styria-clock-tower-1638892/">Pixabay,</a>
 used under the terms of the
 Pixabay <a href="https://pixabay.com/service/license-summary/">licence.</a>
@@ -191,7 +193,7 @@ under different conditions. The browser selects the optimal file.
   <code>srcset</code> and <code>sizes</code> attributes on
   an <code>&lt;img&gt;</code> element. The image is fetched at
   the appropriate resolution for the device.
-  <br/><span class="credit">Image from
+  <br/><span class="rslidy-credit">Image from
 <a href="https://pixabay.com/photos/graz-austria-styria-clock-tower-1638892/">Pixabay,</a>
 used under the terms of the
 Pixabay <a href="https://pixabay.com/service/license-summary/">licence.</a>
@@ -227,7 +229,7 @@ responsively while maintaining their aspect ratio.
     <figcaption>
       Short skiing video with sound.
       <br/>
-      <span class="credit">Video used from
+      <span class="rslidy-credit">Video used from
     <a href="https://www.pexels.com/video/ski-montagne-skier-piste-de-ski-4274798/">Pexels,</a>
     under the terms of the Pexels <a href="https://www.pexels.com/license/">license.</a>
     </span>
@@ -253,6 +255,11 @@ comparison.
 This responsive table also adds header labels 
 as data-label attributes to each cell, ensuring that table data 
 remains clearly labelled in the mobile stacked layout.
+
+For the complete reference of responsive table classes, including
+text scaling, sorting configuration, row colouring, and cell
+alignment, see
+[Responsive Tables](README-slide-creator-guide.md#7-responsive-tables).
 ```html
 <section>
   <h1>Responsive Table with Sorting: Smartphone Features Comparison
@@ -495,7 +502,7 @@ Example with an image on the left and a video on the right.
   <div class="rslidy-columns-even">
     <div class="rslidy-column">
       <figure>
-        <div class="rslidy-tall-images">
+        <div class="">
           <img src="images/rslidy_example_slide.png"
                alt="Example Slide"/>
         </div>
@@ -504,7 +511,7 @@ Example with an image on the left and a video on the right.
     </div>
     <div class="rslidy-column">
       <figure>
-        <div class="rslidy-tall-images">
+        <div class="">
           <video controls autoplay muted loop
                  poster="images/all-slides.gif">
             <source src="images/image-viewer.mp4"
@@ -515,7 +522,7 @@ Example with an image on the left and a video on the right.
         </div>
         <figcaption>
           Showing the image viewer as an mp4 video.<br/>
-          <span class="credit">Screen capture taken from
+          <span class="rslidy-credit">Screen capture taken from
           Rslidy.</span>
         </figcaption>
       </figure>
