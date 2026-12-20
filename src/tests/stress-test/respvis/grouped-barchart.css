@@ -56,15 +56,21 @@
   .toolbar__opener {
     display: none;
   }
+
   .toolbar__bar {
     display: none;
   }
+
   #chart {
-    width: 100%; !important;
-    height: 100% !important;
+    width: 100% !important;
+    height: 25rem !important;
+    min-height: 25rem !important;
+    flex-shrink: 0;
+    break-inside: avoid;
   }
+
   #tooltip-rv {
-    display:none;
+    display: none;
   }
 }
 

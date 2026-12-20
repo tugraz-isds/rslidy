@@ -495,3 +495,19 @@ th.rslidy-no-sort::before {
   text-align: right;
  }
 }
+
+/* Cross-browser responsive table printing */
+@media print {
+ .rslidy-responsive-table-wrapper {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+ }
+
+ .rslidy-responsive-table {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+ }
+}

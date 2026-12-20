@@ -181,7 +181,8 @@ export class PrintSettingsComponent {
     css += `
     html, body {
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
+      max-height: none !important;    
       margin: 0 !important;
       padding: 0 !important;
     }
@@ -189,13 +190,17 @@ export class PrintSettingsComponent {
       transform: none !important;
       width: 100% !important;
     }
-    .slide { 
-      margin: auto !important; 
+    .slide {
+      margin: auto !important;
       display: block !important;
-      page-break-after: always !important;
-      break-after: page !important;
       position: relative !important;
       min-height: calc(${pageHeight} - 20mm) !important;
+    
+      page-break-after: auto !important;
+      break-after: auto !important;
+    
+      page-break-inside: auto !important;
+      break-inside: auto !important;
     }
     .slide.rslidy-sectionslide {
       align-items: center;

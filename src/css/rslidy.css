@@ -199,26 +199,72 @@ button, input, optgroup, select, textarea {
     background: #f5f2f0 !important;
   }
 
-  .rslidy-ui { display: none !important; }
-  #rslidy-trapezoid-wrapper-display { width: 0 !important; }
-
-  a[href^="http://"]:after, a[href^="https://"]:after {
-    content: " (" attr(href) ") ";
+  /* Hide presentation UI */
+  .rslidy-ui,
+  #rslidy-slide-number-strip,
+  #rslidy-slide-scroll-spacer {
+    display: none !important;
   }
 
-  .slide, #rslidy-column-flex, #rslidy-row-flex {
+  #rslidy-trapezoid-wrapper-display {
+    width: 0 !important;
+  }
+
+  /* Reset presentation containers for print pagination */
+  html,
+  body,
+  #rslidy-column-flex,
+  #rslidy-row-flex,
+  #rslidy-slide-container,
+  #rslidy-slide-container #rslidy-content-section {
     display: block !important;
-    page-break-after: always;
-    page-break-inside: avoid;
-    -webkit-region-break-inside: avoid;
-    position: relative !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+
+    page-break-after: auto !important;
+    break-after: auto !important;
   }
 
-  html, body, #rslidy-content-section, #rslidy-row-flex {
+  /* Individual slide layout */
+  #rslidy-content-section > .slide {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
     overflow: visible !important;
-    left: 0 !important;
-    right: 0 !important;
-    max-height: 100% !important;
+
+    page-break-after: auto !important;
+    break-after: auto !important;
+
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+    max-width: 99.9%;
+  }
+
+  /* Start each subsequent slide on a new page */
+  #rslidy-content-section > .slide ~ .slide {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* Preserve section divider layout */
+  #rslidy-content-section > .slide.rslidy-sectionslide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Print external URLs */
+  a[href^="http://"]:after,
+  a[href^="https://"]:after {
+    content: " (" attr(href) ") ";
   }
 
   video::-webkit-media-controls {
@@ -230,7 +276,7 @@ button, input, optgroup, select, textarea {
   }
 
   /* Inverts element colours */
-.rslidy-color-invert {
+  .rslidy-color-invert {
     filter: invert(0%) !important;
   }
 }
